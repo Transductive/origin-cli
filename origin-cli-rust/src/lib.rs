@@ -11,6 +11,7 @@ mod command;
 pub mod contract;
 pub mod downloads;
 pub mod registry;
+mod upgrade;
 
 pub use command::run;
 

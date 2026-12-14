@@ -30,7 +30,7 @@
             New-Item -ItemType Directory -Path $binDir -Force | Out-Null
             Copy-Item -LiteralPath (Join-Path $output 'origin.exe') -Destination (Join-Path $binDir 'origin.exe') -Force
         } else {
-            Invoke-OriginBuildStep cargo @('install', '--locked', '--path', (Join-Path $source 'origin-cli-rust'), '--bin', 'origin', '--root', $installRoot)
+            Invoke-OriginBuildStep cargo @('install', '--locked', '--force', '--path', (Join-Path $source 'origin-cli-rust'), '--bin', 'origin', '--root', $installRoot)
         }
 
         Invoke-OriginBuildStep (Join-Path $binDir 'origin.exe') @('--version')

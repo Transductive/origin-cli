@@ -18,7 +18,7 @@ use clap::{Parser, Subcommand};
 struct Options {
     #[command(flatten)]
     connection: Connection,
-    /// Local model library. Defaults to the operating system's local data directory.
+    /// Local model and dataset library. Defaults to "Origin Library" in your home directory.
     #[arg(long, env = "ORIGIN_HOME", global = true)]
     home: Option<PathBuf>,
     /// Browse or download versioned datasets in the dataset library.
@@ -53,6 +53,15 @@ enum Command {
     },
     /// List installed revisions in the local library. Works offline.
     Ps,
+    /// Copy installed revisions from the previous default library. Works offline.
+    MigrateLibrary,
+    /// Build the current official source and replace this CLI executable.
+    Upgrade {
+        /// Use Docker Desktop to build a Windows executable.
+        #[cfg(windows)]
+        #[arg(long)]
+        docker: bool,
+    },
 }
 
 pub fn run() -> Result<()> {
@@ -62,12 +71,33 @@ pub fn run() -> Result<()> {
     } else {
         EntryKind::Model
     };
-    if matches!(options.command, Command::Ps) {
-        return downloads::list(&downloads::library(options.home)?, kind);
+    match &options.command {
+        Command::Ps => {
+            let using_default = options.home.is_none();
+            let home = downloads::library(options.home)?;
+            downloads::list(&home, kind)?;
+            if using_default {
+                downloads::suggest_migration(&home, kind);
+            }
+            return Ok(());
+        }
+        Command::MigrateLibrary => return downloads::migrate_library(options.home),
+        Command::Upgrade { .. } => {
+            #[cfg(windows)]
+            let use_docker = matches!(options.command, Command::Upgrade { docker: true })
+                || std::env::var("ORIGIN_INSTALL_WITH_DOCKER").map_or(
+                    option_env!("ORIGIN_CLI_BUILD_WITH_DOCKER").is_some(),
+                    |value| value == "1",
+                );
+            #[cfg(not(windows))]
+            let use_docker = false;
+            return crate::upgrade::run(use_docker);
+        }
+        _ => {}
     }
     let registry = Registry::new(options.connection.public_url()?)?;
     match options.command {
-        Command::Ps => unreachable!(),
+        Command::Ps | Command::MigrateLibrary | Command::Upgrade { .. } => unreachable!(),
         Command::Ls { page, limit, query } => {
             let listing = registry.catalog(kind, page, limit, query.as_deref())?;
             println!(

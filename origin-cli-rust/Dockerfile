@@ -11,7 +11,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends gcc-mingw-w64-x
 RUN rustup target add x86_64-pc-windows-gnu
 RUN --mount=type=cache,id=origin-cargo-registry,target=/usr/local/cargo/registry \
     --mount=type=cache,id=origin-cli-win-target,target=/src/origin-cli-rust/target \
-    cargo build --locked --release --target x86_64-pc-windows-gnu --bin origin && \
+    ORIGIN_CLI_BUILD_WITH_DOCKER=1 cargo build --locked --release --target x86_64-pc-windows-gnu --bin origin && \
     mkdir /out && cp target/x86_64-pc-windows-gnu/release/origin.exe /out/
 FROM scratch AS public-windows-artifact
 COPY --from=windows /out/origin.exe /origin.exe

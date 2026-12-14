@@ -14,7 +14,7 @@ trap 'rm -rf -- "$source_dir"' EXIT
 git clone --depth 1 --filter=blob:none --sparse --branch "$ref" -- "$repo" "$source_dir/source"
 git -C "$source_dir/source" sparse-checkout set origin-cli-rust
 git -C "$source_dir/source" rev-parse --short HEAD
-cargo install --locked --path "$source_dir/source/origin-cli-rust" --bin origin --root "$install_root"
+cargo install --locked --force --path "$source_dir/source/origin-cli-rust" --bin origin --root "$install_root"
 
 bin_dir=$install_root/bin
 "$bin_dir/origin" --version
