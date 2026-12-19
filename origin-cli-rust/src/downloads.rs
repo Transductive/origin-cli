@@ -144,6 +144,17 @@ pub fn install(
     model: &str,
     revision: &Revision,
 ) -> Result<PathBuf> {
+    install_with_observer(client, home, kind, model, revision, |_| {})
+}
+
+pub(crate) fn install_with_observer(
+    client: &Client,
+    home: &Path,
+    kind: EntryKind,
+    model: &str,
+    revision: &Revision,
+    mut on_attempt: impl FnMut(&str),
+) -> Result<PathBuf> {
     let expected = receipt(model, revision)?;
     let urls: BTreeMap<_, _> = revision
         .files
@@ -151,6 +162,7 @@ pub fn install(
         .map(|file| (file.path.as_str(), &file.url))
         .collect();
     install_verified(home, kind, &expected, |artifact| {
+        on_attempt(&artifact.path);
         let response = client.get(http_url(urls[artifact.path.as_str()])?).send()?;
         accepted(response)
     })

@@ -43,6 +43,8 @@ origin ps --datasets
 
 Use `--revision ID` to select an immutable revision. The default is the first revision in the listing. Downloads go directly to the registry’s artifact URLs. The CLI installs a revision after every file passes its byte count and SHA-256 checks. `ps` inspects the local library offline.
 
+The CLI reports new artifact download attempts to the selected registry for approximate download counts. If reporting is unavailable, file transfers and checksum verification continue. Reusing a verified local revision does not create another download attempt.
+
 `ORIGIN_ENDPOINT` overrides the default registry at `https://origin.transductive.io`. `--endpoint URL` takes precedence for one command. `--local` selects `http://localhost:8080`.
 
 ## Local library
