@@ -14,7 +14,26 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
+  changes:
+    name: Classify changes
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      mode: ${{ steps.scope.outputs.mode }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - id: scope
+        name: Classify changes
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: bash "$GITHUB_WORKSPACE/.github/ci-scope.sh"
+
   test:
+    needs: changes
+    if: needs.changes.outputs.mode == 'full'
     name: Rust on ${{ matrix.os }}
     strategy:
       fail-fast: false
@@ -38,13 +57,21 @@ jobs:
 
   checks:
     name: Rust checks
-    needs: test
+    needs: [changes, test]
     if: always()
     permissions: {}
     runs-on: ubuntu-24.04
     timeout-minutes: 2
     steps:
-      - name: Require every platform to pass
+      - name: Verify the selected checks
         env:
-          RESULT: ${{ needs.test.result }}
-        run: test "$RESULT" = success
+          CLASSIFIED: ${{ needs.changes.result }}
+          MODE: ${{ needs.changes.outputs.mode }}
+          PLATFORMS: ${{ needs.test.result }}
+        run: |
+          echo "classification=$CLASSIFIED mode=$MODE platforms=$PLATFORMS"
+          [[ "$CLASSIFIED" == success ]]
+          case "$MODE:$PLATFORMS" in
+            full:success|docs:skipped) ;;
+            *) exit 1 ;;
+          esac

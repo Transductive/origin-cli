@@ -25,7 +25,8 @@ you ran. Update the [CLI guide](origin-cli-rust/README.md) for changes to comman
 or installation.
 
 Resolve review conversations before squash merging. The [Rust checks](.github/workflows/ci.yml)
-job requires the Linux and Windows runs to pass. [@MarquisC](https://github.com/MarquisC)
+job requires Linux and Windows for code changes. Documentation-only changes skip
+compilation. The project site has its own static checks. [@MarquisC](https://github.com/MarquisC)
 reviews contributions as the repository code owner. Only @MarquisC can override
 review or CI requirements on a pull request. All changes to `main` go through a
 pull request, including maintainer changes.
