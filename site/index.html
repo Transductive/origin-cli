@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Browse models and datasets from the terminal. Origin CLI checks each file’s size and SHA-256 before adding a revision to your local library.">
+    <title>Origin CLI · Transductive</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='12' fill='%23496643'/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="site.css">
+    <script src="site.js" defer></script>
+</head>
+<body>
+<nav aria-label="Project">
+    <a href="#start">Install</a>
+    <a href="#guides">Guides</a>
+    <a href="https://github.com/Transductive/origin-cli">GitHub</a>
+    <a class="brand" href="./">origin-cli<span>.</span></a>
+</nav>
+<main>
+    <header>
+        <h1>Origin CLI<span>.</span></h1>
+        <p>Browse models and datasets from the terminal. Origin CLI checks each file’s size and SHA-256 before adding a revision to your local library.</p>
+        <div class="links">
+            <a href="#start">Install the CLI <span aria-hidden="true">→</span></a>
+            <a href="https://origin.transductive.io">Open registry <span aria-hidden="true">↗</span></a>
+        </div>
+    </header>
+
+    <section id="example" aria-labelledby="try" hidden>
+        <div class="heading">
+            <h2 id="try">Build a command</h2>
+            <div class="choices" role="group" aria-label="Library">
+                <button type="button" data-kind="model" aria-pressed="true">Models</button>
+                <button type="button" data-kind="dataset" aria-pressed="false">Datasets</button>
+            </div>
+        </div>
+        <p>Pick a step, then copy the command to your terminal.</p>
+        <div class="steps" role="group" aria-label="Command">
+            <button type="button" data-step="ls" aria-pressed="false">Browse</button>
+            <button type="button" data-step="show" aria-pressed="false">Inspect</button>
+            <button type="button" data-step="download" aria-pressed="true">Download</button>
+            <button type="button" data-step="ps" aria-pressed="false">Local</button>
+        </div>
+        <div class="fields">
+            <label><span id="label">Model</span>
+                <input id="name" type="text" spellcheck="false" autocomplete="off" maxlength="128" value="smollm2-135m">
+            </label>
+            <label>Revision <span>(optional)</span>
+                <input id="revision" type="text" spellcheck="false" autocomplete="off" maxlength="128" placeholder="First listed">
+            </label>
+        </div>
+        <p role="alert" id="error" hidden>Use letters, digits, dots, hyphens, or underscores. Start with a letter or digit.</p>
+        <div aria-live="polite">
+            <div class="snippet">
+                <header>
+                    <span>Command</span>
+                    <button type="button" aria-label="Copy Command" aria-live="polite" hidden>Copy</button>
+                </header>
+                <pre><code id="command"></code></pre>
+            </div>
+            <p id="hint"></p>
+        </div>
+    </section>
+
+    <section id="start" aria-labelledby="getting-started">
+        <div class="heading">
+            <h2 id="getting-started">Install</h2>
+            <a href="https://github.com/Transductive/origin-cli/blob/main/origin-cli-rust/README.md#install">Source installers ↗</a>
+        </div>
+        <p>Install Git and Rust with Cargo. Native Windows builds also need the Visual C++ Build Tools.</p>
+        <div class="snippet">
+            <header>
+                <span>Shell</span>
+                <button type="button" aria-label="Copy Shell" aria-live="polite" hidden>Copy</button>
+            </header>
+            <pre><code><b>git clone</b> https://github.com/Transductive/origin-cli.git
+<b>cd</b> origin-cli
+<b>cargo install</b> --locked --path origin-cli-rust
+<b>origin</b> --version</code></pre>
+        </div>
+        <p>Run <code>origin ls</code> to browse the <a href="https://origin.transductive.io">Origin registry</a>. Use <code>origin ps</code> to see what’s installed.</p>
+    </section>
+
+    <section id="guides" aria-labelledby="references">
+        <div class="heading">
+            <h2 id="references">Guides</h2>
+            <a href="https://github.com/Transductive/origin-cli/blob/main/CONTRIBUTING.md">Contributing ↗</a>
+        </div>
+        <div class="guides">
+            <a href="https://github.com/Transductive/origin-cli/blob/main/origin-cli-rust/README.md#browse-and-download"><span>Browse and download ↗</span> Search, inspect files, and pin a revision.</a>
+            <a href="https://github.com/Transductive/origin-cli/blob/main/origin-cli-rust/README.md#local-library"><span>Local library ↗</span> Link your downloads to the browser or migrate a library.</a>
+            <a href="https://github.com/Transductive/origin-cli/blob/main/origin-cli-rust/README.md#upgrade"><span>Upgrade ↗</span> Build and install the latest CLI from source.</a>
+        </div>
+    </section>
+</main>
+<footer>
+    <span>© 2026 Transductive</span>
+    <a href="https://github.com/Transductive/origin-cli/blob/main/LICENSE">MIT</a>
+    <a href="https://github.com/Transductive/origin-cli/issues">Issues</a>
+</footer>
+</body>
+</html>
