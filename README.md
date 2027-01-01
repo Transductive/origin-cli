@@ -5,7 +5,7 @@ It lists models and datasets, shows their revisions and downloads files into
 a local library. A revision is installed only after every file matches its
 expected byte count and SHA-256 digest.
 
-## Registry and library
+## Registry and Library
 
 `origin ls` lists what the registry offers. `origin ps` lists what you have
 installed and works offline. The following commands inspect a dataset and
