@@ -1,9 +1,8 @@
 # Origin CLI
 
-`origin` is a command-line client for the [Origin registry](https://origin.transductive.io).
-It lists models and datasets, shows their revisions and downloads files into
-a local library. A revision is installed only after every file matches its
-expected byte count and SHA-256 digest.
+Origin CLI downloads models and datasets from the [Origin registry](https://origin.transductive.io)
+into a local library. A script can request a specific revision to use the
+same files across machines, even after a newer revision is published.
 
 ## Registry and Library
 
@@ -16,8 +15,9 @@ origin show iris --datasets
 origin ps --datasets
 ```
 
-For a reproducible download, select the revision explicitly with
-`--revision ID`. Otherwise the CLI uses the first revision in the listing.
+Use `origin download` with `--revision ID` to select a revision. The default
+is the first revision in the listing. Before installing it, the CLI checks
+each file against its expected byte count and SHA-256 digest.
 
 ## Guide
 
