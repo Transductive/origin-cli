@@ -1,5 +1,9 @@
 # Contributing to Origin CLI
 
+The [Rust library](origin-cli-rust/src/lib.rs) exports the registry client,
+read API types and checksum verification. The [command handlers](origin-cli-rust/src/command.rs)
+connect those operations to the `origin` executable.
+
 ## Build and test
 
 Install Git and [rustup](https://rustup.rs/). On Windows, install the Visual C++ Build Tools.
