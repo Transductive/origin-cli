@@ -1,27 +1,30 @@
 # Origin CLI
 
-Our work on Origin explores how researchers can share the exact models and
-datasets used in an experiment. Repeating a run on another machine requires
-knowing which revisions were used and verifying that the files match.
+Origin CLI is the command-line client for [Origin](https://origin.transductive.io/),
+an open registry of models and datasets. We built it to make open LLMs
+easier to study and use.
 
-Origin CLI retrieves specific revisions from the [Origin registry](https://origin.transductive.io).
-It checks each file against its expected byte count and SHA-256 digest before
-installing the revision in a local library.
+You can find a model, inspect its revisions and download the one you need
+from your terminal. The CLI checks each file's size and SHA-256 digest
+before adding the revision to your local library.
 
 ## Registry and Library
 
-`origin ls` lists what the registry offers. `origin ps` lists what you have
-installed and works offline. The following commands inspect a dataset and
-then check the local library without downloading any files.
+Search the registry for SmolLM, inspect a result and check your local
+library without downloading any model files.
 
 ```sh
-origin show iris --datasets
-origin ps --datasets
+origin ls --query smollm
+origin show smollm2-135m
+origin ps
 ```
 
-Record the revision ID alongside the experiment. Pass it to `origin download`
-with `--revision ID` to retrieve the same inputs later. Without that option,
-the CLI uses the first revision in the listing.
+`origin ps` works offline. To inspect a dataset, try `origin show iris --datasets`.
+Use `origin ps --datasets` to list the datasets you have installed.
+
+To reproduce an experiment, record the revision ID and pass it to
+`origin download` with `--revision ID`. Without that option, the CLI uses
+the first revision in the listing.
 
 ## Guide
 
